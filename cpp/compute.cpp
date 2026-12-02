@@ -1,5 +1,5 @@
 //
-// Computes meand and std dev
+// Rolling mean and standard deviation helpers
 //
 #include <vector>
 #include <iostream>
@@ -19,7 +19,7 @@ double mean(const vector<double>& data, int start, int window)
     return sum/window;
 }
 
-double stdDev(const vector<double>& data, int start, int window, int meanVal)
+double stdDev(const vector<double>& data, int start, int window, double meanVal)
 {
     double sum = 0.0;
     for(int i = start; i < start + window; i++)

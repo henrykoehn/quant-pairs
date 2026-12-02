@@ -1,3 +1,4 @@
+#include <cctype>
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -53,6 +54,15 @@ static bool loadDatesAndCloses(const string& path, vector<string>& datesOut, vec
     return !datesOut.empty() && datesOut.size() == closesOut.size();
 }
 
+// Tickers end up in a shell command, so only allow what real symbols use
+static bool isValidTicker(const string& t) {
+    if (t.empty() || t.size() > 10) return false;
+    for (char c : t) {
+        if (!isalnum(static_cast<unsigned char>(c)) && c != '.' && c != '-') return false;
+    }
+    return true;
+}
+
 int main(int argc, char* argv[]) {
     if (argc < 3) {
         cout << "Usage: pairs_backtester <TICKER1> <TICKER2>\n";
@@ -60,6 +70,13 @@ int main(int argc, char* argv[]) {
     }
 
     string t1 = argv[1], t2 = argv[2];
+    for (auto* t : {&t1, &t2}) {
+        for (char& c : *t) c = static_cast<char>(toupper(static_cast<unsigned char>(c)));
+        if (!isValidTicker(*t)) {
+            cout << "Invalid ticker: " << *t << "\n";
+            return 1;
+        }
+    }
 
     if (dataScrape(t1, t2) != 0) return 1;
 
@@ -123,7 +140,5 @@ int main(int argc, char* argv[]) {
     cout << "Total return: " << cumulative.back() * 100 << "%\n";
 
     exportToCSV(dates, signal, pnl, cumulative);
-    int rc = system("/usr/bin/python3 /app/plotter.py");
-    if (rc != 0) cerr << "plotter.py failed, exit code " << rc << "\n";
     return 0;
 }

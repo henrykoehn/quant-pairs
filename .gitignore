@@ -20,8 +20,10 @@ Makefile
 __pycache__/
 *.pyc
 
-# Data and outputs
-data/
+# Data and outputs (anchored so they don't also match QuantDashboard/Data
+# on case-insensitive filesystems)
+/data/
+/wwwroot/
 trades.csv
 
 # Ignore build outputs

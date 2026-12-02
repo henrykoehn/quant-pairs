@@ -1,0 +1,3 @@
+# Bundled third-party front-end assets: keep them out of GitHub's language stats
+QuantDashboard/wwwroot/css/bootstrap/** linguist-vendored
+QuantDashboard/wwwroot/css/open-iconic/** linguist-vendored

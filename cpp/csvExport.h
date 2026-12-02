@@ -1,13 +1,11 @@
-//
-// Created by henry on 7/22/2025.
-//
-
 #ifndef CSVEXPORT_H
 #define CSVEXPORT_H
-#include <fstream>
+
+#include <string>
 #include <vector>
 
-using namespace std;
+// Writes wwwroot/trades.csv (Date,Signal,DailyPNL,CumulativePNL)
+void exportToCSV(const std::vector<std::string>& dates, const std::vector<int>& signal,
+                 const std::vector<double>& pnl, const std::vector<double>& cumulative);
 
-void exportToCSV(const vector<string>& dates, const vector<int>& signal, const vector<double>& pnl, const vector<double>& cumulative);
-#endif //CSVEXPORT_H
+#endif // CSVEXPORT_H
