@@ -19,7 +19,7 @@ RUN mkdir build \
 ############################################
 # Stage B: Build & publish Blazor app
 ############################################
-FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build-blazor
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build-blazor
 
 WORKDIR /src
 COPY QuantDashboard/QuantDashboard.csproj ./QuantDashboard/
@@ -32,7 +32,7 @@ RUN dotnet publish -c Release -o /app/publish
 ############################################
 # Stage C: Final runtime image (Linux)
 ############################################
-FROM mcr.microsoft.com/dotnet/aspnet:7.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 
 WORKDIR /app
 
@@ -60,9 +60,12 @@ COPY fetchData.py       .
 COPY plotter/plotter.py ./plotter.py
 
 # 6) Install Python deps
-RUN python3 -m pip install --no-cache-dir -r requirements.txt
+# Debian/Ubuntu mark the system Python as externally managed (PEP 668);
+# this image only runs our scripts, so installing into it is fine
+RUN python3 -m pip install --no-cache-dir --break-system-packages -r requirements.txt
 
-# 7) Expose & run
+# 7) Expose & run (.NET 8+ defaults to 8080; keep 80 for the Azure setup)
+ENV ASPNETCORE_HTTP_PORTS=80
 EXPOSE 80
 ENTRYPOINT ["dotnet", "QuantDashboard.dll"]
 
