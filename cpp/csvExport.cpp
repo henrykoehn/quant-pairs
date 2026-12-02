@@ -3,6 +3,7 @@
 #include <fstream>
 #include <vector>
 #include <algorithm>
+#include <filesystem>
 using namespace std;
 
 void exportToCSV(const vector<string>& dates,
@@ -11,6 +12,7 @@ void exportToCSV(const vector<string>& dates,
                  const vector<double>& cumulative)
 {
     // Served at https://<site>/trades.csv
+    filesystem::create_directories("wwwroot");
     ofstream out("wwwroot/trades.csv");
     out << "Date,Signal,DailyPNL,CumulativePNL\n";
 
